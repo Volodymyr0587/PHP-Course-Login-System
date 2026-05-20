@@ -10,7 +10,6 @@
     <body>
         <form action="index.php" method="post">
             <input type="email" name="email" id="" placeholder="Email">
-            <input type="password" name="password" id="" placeholder="Password">
             <button type="submit">Submit</button>
         </form>
         <?php
@@ -23,19 +22,15 @@
             echo "Connection failed: " . $e->getMessage();
         }
 
-        $email = $_POST["email"];
-        $password = $_POST["password"];
+        if ($_SERVER["REQUEST_METHOD"] === "POST") {
+            $email = $_POST["email"];
+            $query = "DELETE FROM users WHERE email = :email";
 
-        // Prepare the statement with placeholders
-        $query = "INSERT INTO users (email, pwd) VALUES (:email, :password);";
-        $stmt = $pdo->prepare($query);
-        // Bind
-        $stmt->bindValue(':email', $email);
-        $stmt->bindValue(':password', $password);
-        // Execute 
-        $stmt->execute();
+            $stmt = $pdo->prepare($query);
+            $stmt->bindValue(":email", $email);
+            $stmt->execute();
+        }
 
-        echo "New user created successfully";
         ?>
     </body>
 
