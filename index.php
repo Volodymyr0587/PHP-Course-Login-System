@@ -8,9 +8,6 @@
     </head>
 
     <body>
-        <form action="index.php" method="post">
-            <button type="submit">Submit</button>
-        </form>
         <?php
         try {
             $pdo = new PDO('sqlite:database.sqlite');
@@ -21,10 +18,18 @@
             echo "Connection failed: " . $e->getMessage();
         }
 
-        if ($_SERVER["REQUEST_METHOD"] === "POST") {
-            header("Location: pages/page.php");
-        }
+        session_start();
 
+        if (!isset($_SESSION["last_regeneration"])) {
+            session_regenerate_id(true);
+            $_SESSION["last_regeneration"] = time();
+        } else {
+            $interval = 60 * 30;
+            if (time() - $interval >= $_SESSION["last_regeneration"]) {
+                session_regenerate_id(true);
+                $_SESSION["last_regeneration"] = time();
+            }
+        }
         ?>
     </body>
 
