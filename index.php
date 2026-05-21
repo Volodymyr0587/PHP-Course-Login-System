@@ -9,7 +9,6 @@
 
     <body>
         <form action="index.php" method="post">
-            <input type="email" name="email" id="" placeholder="Email">
             <button type="submit">Submit</button>
         </form>
         <?php
@@ -23,12 +22,7 @@
         }
 
         if ($_SERVER["REQUEST_METHOD"] === "POST") {
-            $email = $_POST["email"];
-            $query = "DELETE FROM users WHERE email = :email";
-
-            $stmt = $pdo->prepare($query);
-            $stmt->bindValue(":email", $email);
-            $stmt->execute();
+            header("Location: pages/page.php");
         }
 
         ?>
