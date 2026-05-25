@@ -8,6 +8,12 @@
     </head>
 
     <body>
+        <form action="index.php" method="post">
+            <input type="email" name="email" id="email" placeholder="Email">
+            <input type="password" name="password" id="password" placeholder="Password">
+            <button type="submit">Submit</button>
+        </form>
+
         <?php
         try {
             $pdo = new PDO('sqlite:database.sqlite');
@@ -18,27 +24,22 @@
             echo "Connection failed: " . $e->getMessage();
         }
 
-        session_set_cookie_params([
-            "lifetime" => 0,
-            "path" => "/",
-            "domain" => "",
-            "secure" => true,
-            "httponly" => true,
-            "samesite" => "Lax"
-        ]);
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $email = $_POST['email'];
+            $pwd = $_POST['password'];
 
-        session_start();
+            $hashedPassword = password_hash($pwd, PASSWORD_DEFAULT);
 
-        if (!isset($_SESSION["last_regeneration"])) {
-            session_regenerate_id(true);
-            $_SESSION["last_regeneration"] = time();
-        } else {
-            $interval = 60 * 30;
-            if (time() - $interval >= $_SESSION["last_regeneration"]) {
-                session_regenerate_id(true);
-                $_SESSION["last_regeneration"] = time();
-            }
+            $query = "INSERT INTO users (email, pwd) VALUES (:email, :pwd);";
+
+            $stmt = $pdo->prepare($query);
+
+            $stmt->bindValue(":email", $email);
+            $stmt->bindValue(":pwd", $hashedPassword);
+
+            $stmt->execute();
         }
+
         ?>
     </body>
 
