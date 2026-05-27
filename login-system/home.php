@@ -15,7 +15,11 @@ if (!isset($_SESSION["user_id"])) {
     </head>
 
     <body>
-        Home
+        <h1>Home</h1>
+
+        <form action="include/logout.inc.php" method="post">
+            <button type="submit">Logout</button>
+        </form>
     </body>
 
 </html>

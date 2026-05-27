@@ -1,6 +1,10 @@
 <?php
 require_once "include/session.inc.php";
 require_once "include/register_view.inc.php";
+
+if (isset($_SESSION["user_id"])) {
+    header("Location: home.php");
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
