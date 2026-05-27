@@ -1,3 +1,7 @@
+<?php
+require_once "include/session.inc.php";
+require_once "include/register_view.inc.php";
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,7 +13,7 @@
     </head>
 
     <body>
-        <form action="" method="post">
+        <form action="include/register.inc.php" method="post">
             <h1>Register</h1>
             <input type="email" name="email" id="email" placeholder="Email">
             <input type="text" name="username" id="username" placeholder="Username">
@@ -19,6 +23,7 @@
                 <p>Already have an account?</p>
                 <a href="login.php">Login</a>
             </div>
+            <?php displayError(); ?>
         </form>
     </body>
 

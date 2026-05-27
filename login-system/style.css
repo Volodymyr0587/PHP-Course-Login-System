@@ -61,3 +61,10 @@ form button {
     font-weight: bold;
     color: black;
 }
+
+.error {
+    padding: 4px;
+    border-radius: 4px;
+    background: rgb(95, 29, 29);
+    color: rgb(255, 81, 81);
+}
